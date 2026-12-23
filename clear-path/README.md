@@ -12,6 +12,9 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
+   Then copy `.env.example` to `.env` and fill in your Supabase URL and anon key. The app needs a staff account:
+   see the notes at the top of `scripts/lock_down_access.sql`.
+
 2. Start the app
 
    ```bash

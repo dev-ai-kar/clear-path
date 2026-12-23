@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { List, Switch, Text } from 'react-native-paper';
+import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/contexts/theme-context';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
@@ -26,6 +27,7 @@ export default function SettingsScreen() {
         title="Dark Mode"
         right={() => <Switch value={isDarkTheme} onValueChange={toggleTheme} />}
       />
+      <List.Item title="Sign Out" onPress={() => supabase.auth.signOut()} />
     </ParallaxScrollView>
   );
 }

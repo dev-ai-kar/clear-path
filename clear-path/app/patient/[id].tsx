@@ -4,6 +4,7 @@ import { View, StyleSheet, ActivityIndicator, Image, ScrollView, Linking } from 
 import { Text, Button, List, Title, Divider, Card } from 'react-native-paper';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/contexts/theme-context';
+import { getAssetUrl, useAssetUrl } from '@/lib/assets';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 
 export default function PatientDetailScreen() {
@@ -13,6 +14,12 @@ export default function PatientDetailScreen() {
   const [patient, setPatient] = useState<any>(null);
   const [visits, setVisits] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const portraitUrl = useAssetUrl(patient?.portrait_url);
+
+  const openAttachment = async (stored: string) => {
+    const url = await getAssetUrl(stored);
+    if (url) Linking.openURL(url);
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -68,7 +75,7 @@ export default function PatientDetailScreen() {
       <Stack.Screen options={{ title: `${patient.first_name} ${patient.last_name}` }} />
       <ParallaxScrollView
         headerBackgroundColor={{ light: theme.colors.surface, dark: theme.colors.surface }}
-        headerImage={<Image source={{ uri: patient.portrait_url }} style={styles.headerImage} />}
+        headerImage={portraitUrl ? <Image source={{ uri: portraitUrl }} style={styles.headerImage} /> : <View />}
       >
         <Card style={styles.card}>
           <Card.Content>
@@ -119,7 +126,7 @@ export default function PatientDetailScreen() {
                         <Divider style={styles.divider} />
                         <Title>Attachments</Title>
                         {visit.attachments.map((att: any) => (
-                          <Button key={att.attachment_id} onPress={() => Linking.openURL(att.file_url)}>
+                          <Button key={att.attachment_id} onPress={() => openAttachment(att.file_url)}>
                             View Attachment
                           </Button>
                         ))}

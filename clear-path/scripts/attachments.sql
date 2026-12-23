@@ -7,4 +7,4 @@ CREATE TABLE attachments (
 
 ALTER TABLE public.attachments ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Public can manage attachments" ON public.attachments FOR ALL USING (true);
+CREATE POLICY "Staff can manage attachments" ON public.attachments FOR ALL TO authenticated USING (true);

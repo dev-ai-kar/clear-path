@@ -84,35 +84,35 @@ INSERT INTO Diagnoses (name) VALUES ('Cataract'), ('Glaucoma'), ('Conjunctivitis
 
 -- Add Row Level Security and Policies for all tables
 ALTER TABLE Sites ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can view sites" ON Sites FOR SELECT USING (true);
+CREATE POLICY "Staff can view sites" ON Sites FOR SELECT TO authenticated USING (true);
 
 ALTER TABLE Patients ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can manage patients" ON Patients FOR ALL USING (true);
+CREATE POLICY "Staff can manage patients" ON Patients FOR ALL TO authenticated USING (true);
 
 ALTER TABLE Visits ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can manage visits" ON Visits FOR ALL USING (true);
+CREATE POLICY "Staff can manage visits" ON Visits FOR ALL TO authenticated USING (true);
 
 ALTER TABLE Screenings ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can manage screenings" ON Screenings FOR ALL USING (true);
+CREATE POLICY "Staff can manage screenings" ON Screenings FOR ALL TO authenticated USING (true);
 
 ALTER TABLE Ailments ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can view ailments" ON Ailments FOR SELECT USING (true);
+CREATE POLICY "Staff can view ailments" ON Ailments FOR SELECT TO authenticated USING (true);
 
 ALTER TABLE Patient_Ailments ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can manage patient ailments" ON Patient_Ailments FOR ALL USING (true);
+CREATE POLICY "Staff can manage patient ailments" ON Patient_Ailments FOR ALL TO authenticated USING (true);
 
 ALTER TABLE Diagnoses ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can view diagnoses" ON Diagnoses FOR SELECT USING (true);
+CREATE POLICY "Staff can view diagnoses" ON Diagnoses FOR SELECT TO authenticated USING (true);
 
 ALTER TABLE Visit_Diagnoses ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can manage visit diagnoses" ON Visit_Diagnoses FOR ALL USING (true);
+CREATE POLICY "Staff can manage visit diagnoses" ON Visit_Diagnoses FOR ALL TO authenticated USING (true);
 
 -- Create a bucket for patient assets
 INSERT INTO storage.buckets (id, name, public)
-VALUES ('patient_assets', 'patient_assets', true)
+VALUES ('patient_assets', 'patient_assets', false)
 ON CONFLICT (id) DO NOTHING;
 
 -- Create policies for the patient_assets bucket
-CREATE POLICY "Anyone can upload an asset" ON storage.objects FOR INSERT TO authenticated, anon WITH CHECK ( bucket_id = 'patient_assets' );
-CREATE POLICY "Anyone can update an asset" ON storage.objects FOR UPDATE TO authenticated, anon USING ( bucket_id = 'patient_assets' );
-CREATE POLICY "Anyone can read an asset" ON storage.objects FOR SELECT TO authenticated, anon USING ( bucket_id = 'patient_assets' );
+CREATE POLICY "Staff can upload an asset" ON storage.objects FOR INSERT TO authenticated WITH CHECK ( bucket_id = 'patient_assets' );
+CREATE POLICY "Staff can update an asset" ON storage.objects FOR UPDATE TO authenticated USING ( bucket_id = 'patient_assets' );
+CREATE POLICY "Staff can read an asset" ON storage.objects FOR SELECT TO authenticated USING ( bucket_id = 'patient_assets' );

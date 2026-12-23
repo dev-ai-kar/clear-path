@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { IconSymbol } from './ui/icon-symbol';
 import { useTheme } from '@/contexts/theme-context';
+import { useAssetUrl } from '@/lib/assets';
 
 type Props = {
   uri: string | null;
@@ -10,11 +11,12 @@ type Props = {
 
 export default function Avatar({ uri, onPress }: Props) {
   const { theme } = useTheme();
+  const url = useAssetUrl(uri);
 
   return (
     <TouchableOpacity onPress={onPress} style={styles.container}>
-      {uri ? (
-        <Image source={{ uri }} style={styles.image} />
+      {url ? (
+        <Image source={{ uri: url }} style={styles.image} />
       ) : (
         <View style={[styles.placeholder, { backgroundColor: theme.colors.surface }]}>
           <IconSymbol name="camera.fill" size={40} color={theme.colors.onSurface} />
